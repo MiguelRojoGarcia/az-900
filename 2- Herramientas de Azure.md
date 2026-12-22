@@ -73,7 +73,7 @@ Línea de comandos integrada en el portal. Ofrece **Bash** (con Azure CLI) y **P
 
 - Se abre desde el portal, desde `shell.azure.com`, desde la app móvil o desde VS Code.
 - **No hay que instalar nada**: ya trae las herramientas habituales (CLI, PowerShell, git, editores, kubectl, Terraform...).
-- Para conservar ficheros entre sesiones se ha de configurar un dispositivo de almacenamiento (una **cuenta de almacenamiento con un recurso compartido de Azure Files**, que se monta automáticamente).
+- Para conservar ficheros entre sesiones hay que configurar un almacenamiento (una **cuenta de almacenamiento con un recurso compartido de Azure Files**, que se monta automáticamente).
 - La sesión se cierra tras un tiempo de inactividad (unos 20 minutos).
 
 ### SDKs y API REST
@@ -86,10 +86,10 @@ Todo lo que hace Azure se puede hacer por **API REST**. Los **SDKs** (.NET, Java
 
 Consiste en **definir la infraestructura en ficheros de código** en lugar de crearla a mano. Ventajas:
 
-    - **Repetible y consistente**: se despliega igual en DEV, PRE y PRO
-    - **Versionable** en Git y revisable como cualquier código
-    - **Rápida**: se crea o destruye un entorno completo en minutos
-    - Reduce los errores humanos de la configuración manual
+- **Repetible y consistente**: se despliega igual en DEV, PRE y PRO
+- **Versionable** en Git y revisable como cualquier código
+- **Rápida**: se crea o destruye un entorno completo en minutos
+- Reduce los errores humanos de la configuración manual
 
 Dos enfoques:
 
@@ -134,7 +134,7 @@ Extiende la administración de Azure a recursos que **no están en Azure**: serv
 
 ### Azure Advisor
 
-Gestor interno de Azure que analiza la configuración y el uso de **tus** recursos y da **recomendaciones personalizadas** para mejorarlos. Es **gratuito**.
+Herramienta de Azure que analiza la configuración y el uso de **tus** recursos y da **recomendaciones personalizadas** para mejorarlos. Es **gratuito**.
 
 Las recomendaciones se agrupan en **5 categorías**:
 

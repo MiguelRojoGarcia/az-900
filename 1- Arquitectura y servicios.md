@@ -86,7 +86,7 @@ Tipos de servicios según su uso de las zonas:
 | **No regionales** (non-regional) | Servicios **globales** siempre disponibles, resistentes a la caída de una región entera | Microsoft Entra ID, Azure DNS, Traffic Manager, Front Door |
 
 > **Regla:** rack → conjunto de disponibilidad. Datacenter → zona de disponibilidad. Región completa → par de regiones.
-> (Ver los SLA según la configuración en `3.1- Computación - Azure VM.md`.)
+> (Ver los SLA según la configuración en apartado 3.1.)
 
 
 ---
@@ -151,7 +151,7 @@ Tres conceptos que se suelen confundir:
 - La suscripción es un **límite de facturación** (cada una genera su propia factura) y un **límite de control de acceso** (RBAC)
 - Cada suscripción tiene **cuotas y límites** por servicio y región (ej. nº de vCPU); se amplían con una solicitud de soporte
 
-Nos permiten controlar los gastos del servicio de Azure. Cuando creamos una cuenta de Azure, por defecto tenemos una sola suscripción. Un ejemplo sería crear suscripciones por entornos (DEV, PRE, PRO) o por departamentos (BACK, FRONT, DATA).
+Las suscripciones nos permiten controlar los gastos de Azure. Cuando creamos una cuenta de Azure, por defecto tenemos una sola suscripción. Un ejemplo sería crear suscripciones por entornos (DEV, PRE, PRO) o por departamentos (BACK, FRONT, DATA).
 
 La idea es asociar un recurso o grupo de recursos a una suscripción para controlar el gasto. Ojo: por defecto **no hay un tope duro** de gasto. Los *budgets* (presupuestos) de Cost Management solo **envían alertas**. Solo existe un límite de gasto real en cuentas gratuitas o con créditos.
 
