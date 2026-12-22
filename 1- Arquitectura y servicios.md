@@ -15,49 +15,50 @@ Visión general de cómo se organiza Azure, de lo físico a lo lógico:
 
 Ubicación geográfica específica para alojar recursos. Cada región es un conjunto de centros de datos conectados por una red de baja latencia. Esto nos permite disponer de las siguientes ventajas:
 
-    - Alta disponibilidad
-    - Baja latencia
-    - Cumplimiento de regulaciones gubernamentales
+- Alta disponibilidad
+- Baja latencia
+- Cumplimiento de regulaciones gubernamentales
 
 ¿Cómo elegir una región para nuestra aplicación?
 
-    - Latencia para nuestros clientes (cuanto más cerca, mejor)
-    - Cumplimiento de requisitos legales y gobernanza de datos
-    - Servicios disponibles de Azure (no todos los servicios están en todas las regiones)
-    - Precios: varían dependiendo de la región
+- Latencia para nuestros clientes (cuanto más cerca, mejor)
+- Cumplimiento de requisitos legales y gobernanza de datos
+- Servicios disponibles de Azure (no todos los servicios están en todas las regiones)
+- Precios: varían dependiendo de la región
 
 Tipos de regiones:
 
-    - Regiones emparejadas:
+- Regiones emparejadas:
 
-        Son regiones emparejadas entre sí dentro de una misma **geografía** (mismo límite geopolítico) para proporcionar resistencia en caso de catástrofe. Esto permite resiliencia, disponibilidad, continuidad de negocio y recuperación ante desastres.
+    Son regiones emparejadas entre sí dentro de una misma **geografía** (mismo límite geopolítico) para proporcionar resistencia en caso de catástrofe. Esto permite resiliencia, disponibilidad, continuidad de negocio y recuperación ante desastres.
 
-        Están separadas físicamente (al menos ~480 km / 300 millas cuando es posible), por lo que son menos propensas a verse afectadas a la vez por una catástrofe natural.
+    Están separadas físicamente (al menos ~480 km / 300 millas cuando es posible), por lo que son menos propensas a verse afectadas a la vez por una catástrofe natural.
 
-        Ventajas del emparejamiento:
+    Ventajas del emparejamiento:
 
-            - Las actualizaciones de la plataforma se despliegan **región por región, nunca en las dos a la vez**
-            - En una caída grave, se **prioriza la recuperación** de una región de cada par
-            - Algunos servicios replican datos en el par (ej. almacenamiento GRS)
-            - Los datos siguen dentro de la misma geografía (residencia de datos)
+    - Las actualizaciones de la plataforma se despliegan **región por región, nunca en las dos a la vez**
+    - En una caída grave, se **prioriza la recuperación** de una región de cada par
+    - Algunos servicios replican datos en el par (ej. almacenamiento GRS)
+    - Los datos siguen dentro de la misma geografía (residencia de datos)
 
-        Ejemplos:
+    Ejemplos:
 
-        West Europe (Países Bajos) <-> North Europe (Irlanda)
-        France Central (París) <-> France South (Marsella)
+    - West Europe (Países Bajos) <-> North Europe (Irlanda)
+    - France Central (París) <-> France South (Marsella)
 
-        Notas:
-            - **Algunas regiones nuevas no tienen par.**
-            - La replicación de nuestros propios recursos (VMs, etc.) **la configuramos nosotros**, no es automática.
+    Notas:
 
-    - Regiones soberanas:
+    - **Algunas regiones nuevas no tienen par.**
+    - La replicación de nuestros propios recursos (VMs, etc.) **la configuramos nosotros**, no es automática.
 
-        Son instancias de Azure aisladas del resto, diseñadas específicamente para cumplir una serie de reglamentos y gobernanza de datos. No tienen por qué ser administradas por Microsoft y pueden estar restringidas a determinados tipos de clientes. Suelen usarse para garantizar la soberanía de los datos y la privacidad y satisfacer necesidades reglamentarias locales.
+- Regiones soberanas:
 
-        Ejemplos:
+    Son instancias de Azure aisladas del resto, diseñadas específicamente para cumplir una serie de reglamentos y gobernanza de datos. No tienen por qué ser administradas por Microsoft y pueden estar restringidas a determinados tipos de clientes. Suelen usarse para garantizar la soberanía de los datos y la privacidad y satisfacer necesidades reglamentarias locales.
 
-        Azure Government -> EEUU (solo para agencias gubernamentales de EEUU y sus socios)
-        Azure China -> Norte y Este de China (operada por un socio local, 21Vianet)
+    Ejemplos:
+
+    - Azure Government -> EEUU (solo para agencias gubernamentales de EEUU y sus socios)
+    - Azure China -> Norte y Este de China (operada por un socio local, 21Vianet)
 
 ### Geografías
 
@@ -105,11 +106,11 @@ Son nodos distribuidos globalmente (también llamados *edge locations*) que ayud
 
 Un **recurso** es cualquier elemento que creamos y gestionamos en Azure (la "instancia" de un servicio):
 
-    - Una máquina virtual
-    - Una Azure Function
-    - Una zona de Azure DNS
-    - Un App Service
-    - Una cuenta de almacenamiento, una red virtual, una base de datos...
+- Una máquina virtual
+- Una Azure Function
+- Una zona de Azure DNS
+- Un App Service
+- Una cuenta de almacenamiento, una red virtual, una base de datos...
 
 Luego los **grupos de recursos** son contenedores lógicos de recursos relacionados con una solución de Azure (el mismo **ciclo de vida**). Por ejemplo una API con su BBDD y un broker de mensajería. Los grupos de recursos almacenan metadatos acerca de los recursos.
 
@@ -117,21 +118,21 @@ Los grupos de recursos tienen asociada una región (donde se guardan sus metadat
 
 Reglas de los grupos de recursos (caen en el examen):
 
-    - Todo recurso **debe** estar en un grupo de recursos
-    - Un recurso pertenece a **un solo** grupo de recursos (aunque se puede mover a otro)
-    - Los grupos de recursos **no se pueden anidar**
-    - **Borrar el grupo borra todos los recursos** que contiene
-    - Un recurso puede estar en una región distinta a la de su grupo (el grupo solo guarda ahí sus metadatos)
-    - Los recursos de un grupo pueden interactuar con recursos de otros grupos
-    - Se puede aplicar **RBAC, políticas y bloqueos** a nivel de grupo y se heredan a sus recursos
+- Todo recurso **debe** estar en un grupo de recursos
+- Un recurso pertenece a **un solo** grupo de recursos (aunque se puede mover a otro)
+- Los grupos de recursos **no se pueden anidar**
+- **Borrar el grupo borra todos los recursos** que contiene
+- Un recurso puede estar en una región distinta a la de su grupo (el grupo solo guarda ahí sus metadatos)
+- Los recursos de un grupo pueden interactuar con recursos de otros grupos
+- Se puede aplicar **RBAC, políticas y bloqueos** a nivel de grupo y se heredan a sus recursos
 
 #### Etiquetas (tags)
 
 Pares nombre/valor de metadatos (ej. `entorno=PRO`, `departamento=Data`) que nos ayudan a clasificar recursos y a repartir costes (ej. filtrar la factura por etiqueta).
 
-    - No son recursos
-    - **No se heredan** del grupo de recursos por defecto (se puede forzar con Azure Policy)
-    - Se pueden aplicar a recursos, grupos de recursos y suscripciones
+- No son recursos
+- **No se heredan** del grupo de recursos por defecto (se puede forzar con Azure Policy)
+- Se pueden aplicar a recursos, grupos de recursos y suscripciones
 
 
 ---
@@ -146,9 +147,9 @@ Tres conceptos que se suelen confundir:
 | **Cuenta de Azure** | Identidad (usuario) con la que accedemos. No es "algo que se paga" por sí solo |
 | **Suscripción** | Acuerdo de facturación y límite de acceso donde se crean y pagan los recursos |
 
-    - Una suscripción **confía en un solo tenant**; un tenant puede tener **muchas suscripciones**
-    - La suscripción es un **límite de facturación** (cada una genera su propia factura) y un **límite de control de acceso** (RBAC)
-    - Cada suscripción tiene **cuotas y límites** por servicio y región (ej. nº de vCPU); se amplían con una solicitud de soporte
+- Una suscripción **confía en un solo tenant**; un tenant puede tener **muchas suscripciones**
+- La suscripción es un **límite de facturación** (cada una genera su propia factura) y un **límite de control de acceso** (RBAC)
+- Cada suscripción tiene **cuotas y límites** por servicio y región (ej. nº de vCPU); se amplían con una solicitud de soporte
 
 Nos permiten controlar los gastos del servicio de Azure. Cuando creamos una cuenta de Azure, por defecto tenemos una sola suscripción. Un ejemplo sería crear suscripciones por entornos (DEV, PRE, PRO) o por departamentos (BACK, FRONT, DATA).
 
@@ -158,10 +159,10 @@ Tipos habituales de suscripción: **cuenta gratuita** (crédito inicial limitado
 
 Motivos para tener varias suscripciones:
 
-    - Separar **entornos** (DEV / PRE / PRO)
-    - Separar **departamentos o proyectos** y repartir la facturación
-    - Respetar los **límites y cuotas** de una suscripción
-    - Aislar la **seguridad** y el acceso
+- Separar **entornos** (DEV / PRE / PRO)
+- Separar **departamentos o proyectos** y repartir la facturación
+- Respetar los **límites y cuotas** de una suscripción
+- Aislar la **seguridad** y el acceso
 
 
 ---
@@ -174,10 +175,10 @@ Nota: lo que se aplica en un grupo de administración son principalmente **Azure
 
 Características:
 
-    - Todos los tenants tienen un **grupo de administración raíz** (Tenant Root Group) del que cuelga todo
-    - Hasta **6 niveles de profundidad** (sin contar el grupo raíz ni el nivel de suscripción)
-    - Cada grupo de administración y cada suscripción tiene **un solo padre**
-    - Un grupo de administración puede contener suscripciones y otros grupos de administración
+- Todos los tenants tienen un **grupo de administración raíz** (Tenant Root Group) del que cuelga todo
+- Hasta **6 niveles de profundidad** (sin contar el grupo raíz ni el nivel de suscripción)
+- Cada grupo de administración y cada suscripción tiene **un solo padre**
+- Un grupo de administración puede contener suscripciones y otros grupos de administración
 
 Ejemplo de uso:
 
@@ -201,19 +202,19 @@ Las políticas o reglas implementadas en el grupo de administración de Desarrol
 
 Servicios globales (no regionales):
 
-    Los servicios globales suelen tener mayor disponibilidad y redundancia. Por ejemplo Microsoft Entra ID (identidad), Azure Traffic Manager (DNS), Azure Front Door o Azure DNS.
+Los servicios globales suelen tener mayor disponibilidad y redundancia. Por ejemplo Microsoft Entra ID (identidad), Azure Traffic Manager (DNS), Azure Front Door o Azure DNS.
 
 Servicios regionales:
 
-    Estos servicios únicamente están disponibles por región (a no ser que implementemos réplica entre regiones). Por ejemplo, si levantamos una máquina virtual o una BBDD en una región, los datos únicamente van a estar disponibles en dicha región.
+Estos servicios únicamente están disponibles por región (a no ser que implementemos réplica entre regiones). Por ejemplo, si levantamos una máquina virtual o una BBDD en una región, los datos únicamente van a estar disponibles en dicha región.
 
-    Ejemplo:
+Ejemplo:
 
-        - Máquinas virtuales
-        - App Services
-        - Azure Functions
-        - Redes virtuales (VNet)
-        - Cuentas de almacenamiento
+- Máquinas virtuales
+- App Services
+- Azure Functions
+- Redes virtuales (VNet)
+- Cuentas de almacenamiento
 
 
 ---
